@@ -1,5 +1,6 @@
 import { useState,useEffect,type FormEvent } from "react";
 import { api, type Task } from "../lib/api";
+import { Calendar, Pencil, Plus, Trash2 } from "lucide-react";
 interface ManageTasksProps {
     subjectId: string;
     onClose: () => void;
@@ -86,7 +87,7 @@ function ManageTasks({ subjectId, onClose }: ManageTasksProps){
         <div className="manage-tasks-container">
             {!showAddTaskMenu && (
                 <button className="btn-add-task" onClick={() => setShowAddTaskMenu(true)}>
-                    <i className="fa-solid fa-plus"></i> Add Task
+                    <Plus size={16} /> Add Task
                 </button>
             )}
             {showAddTaskMenu && (
@@ -134,13 +135,13 @@ function ManageTasks({ subjectId, onClose }: ManageTasksProps){
                                         <h4>{task.title}</h4>
                                         <p>{task.description}</p>
                                         <div className="task-deadline">
-                                            <i className="fa-regular fa-calendar"></i> 
-                                            Due: {new Date(task.deadline).toLocaleString()}
+                                            <Calendar size={14} /> 
+                                            Due: {new Date(task.deadline).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}
                                         </div>
                                     </div>
                                     <div className="task-actions">
-                                        <button onClick={() => startEditing(task)}><i className="fa-solid fa-pencil"></i></button>
-                                        <button className="delete-btn" onClick={() => handleDeleteTask(task.id)}><i className="fa-solid fa-trash"></i></button>
+                                        <button aria-label={`Edit ${task.title}`} onClick={() => startEditing(task)}><Pencil size={18} /></button>
+                                        <button className="delete-btn" aria-label={`Delete ${task.title}`} onClick={() => handleDeleteTask(task.id)}><Trash2 size={18} /></button>
                                     </div>
                                 </>
                             )}
