@@ -26,12 +26,6 @@ The demo runs entirely in the browser (`src/lib/demo.ts` answers the API request
 
 For local development, `npm run seed` in the `server` folder creates `teacher@demo.com` and `student@demo.com` (password `demo123456`).
 
---- | --- | --- |
-| 👨‍🏫 Teacher (manage subjects & tasks) | `teacher@demo.com` | `demo123456` |
-| 👨‍🎓 Student (view & track tasks) | `student@demo.com` | `demo123456` |
-
-When running locally, create these accounts and some sample data with `npm run seed` in the `server` folder.
-
 ---
 
 ## ✨ Features
