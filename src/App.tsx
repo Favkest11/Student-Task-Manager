@@ -4,9 +4,12 @@ import RegisterForm from './components/RegisterForm';
 import LoginForm from './components/LoginForm';
 import StudentDashboard from './components/StudentDashboard';
 import TeacherDashboard from './components/TeacherDashboard';
+import DemoBar from './components/DemoBar';
 function App() {
   const [isLogin, setIsLogin] = useState<boolean>(true);
   const [user, setUser] = useState<User | null>(null);
+  // changing it remounts the dashboard, so it loads the data again
+  const [dataVersion, setDataVersion] = useState<number>(0);
   // false until the saved session has been checked, so the login form does not flash on reload
   const [ready, setReady] = useState<boolean>(false);
 
@@ -19,10 +22,21 @@ function App() {
     return null
   }
   if (user) {
-    if (user.role === "teacher") {
-      return <TeacherDashboard />
-    }
-    return <StudentDashboard />
+    const Dashboard = user.role === "teacher" ? TeacherDashboard : StudentDashboard;
+    return (
+      <>
+        {auth.isDemo() && (
+          <DemoBar
+            user={user}
+            onReset={() => {
+              auth.resetDemo();
+              setDataVersion((v) => v + 1);
+            }}
+          />
+        )}
+        <Dashboard key={dataVersion} />
+      </>
+    );
   }
 
   return (

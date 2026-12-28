@@ -15,10 +15,15 @@ The project has its own REST API built with Node.js, Express and SQLite. Roles a
 
 ---
 
-## 🔑 Demo Accounts
+## 🔑 Demo
 
-| Role | Email | Password |
-| --- | --- | --- |
+Open the [live demo](https://crudstudenttaskmanager.netlify.app/) and choose **teacher** or **student**. No account is needed, and you can switch between the roles at any time.
+
+The demo runs entirely in the browser (`src/lib/demo.ts` answers the API requests, data is kept in `localStorage`), so every visitor has a private copy. With `VITE_API_URL` set, the site also shows sign-in and registration and uses the real backend.
+
+For local development, `npm run seed` in the `server` folder creates `teacher@demo.com` and `student@demo.com` (password `demo123456`).
+
+--- | --- | --- |
 | 👨‍🏫 Teacher (manage subjects & tasks) | `teacher@demo.com` | `demo123456` |
 | 👨‍🎓 Student (view & track tasks) | `student@demo.com` | `demo123456` |
 

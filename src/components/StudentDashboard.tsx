@@ -98,22 +98,23 @@ function StudentDashboard() {
                             <input 
                                 type='text' 
                                 placeholder='Search tasks...' 
+                                aria-label='Search tasks'
                                 value={searchQuery} 
                                 onChange={(e) => setSearchQuery(e.target.value)} 
                             />
                         </div>   
-                        <select className="filter-select" value={selectedSubject} onChange={(e) => setSelectedSubject(e.target.value)}>
+                        <select className="filter-select" aria-label="Subject" value={selectedSubject} onChange={(e) => setSelectedSubject(e.target.value)}>
                             <option value="All Subjects">All Subjects</option>
                             {subjectList.map(subj => (
                                 <option key={subj.id} value={subj.title}>{subj.title}</option>
                             ))}
                         </select>
-                        <select className="filter-select" value={selectedStatus} onChange={(e) => setSelectedStatus(e.target.value)}>
+                        <select className="filter-select" aria-label="Status" value={selectedStatus} onChange={(e) => setSelectedStatus(e.target.value)}>
                             <option value="All Statuses">All Statuses</option>
                             <option value="To Do">To Do</option>
                             <option value="Done">Done</option>
                         </select>
-                        <select className="filter-select" value={selectedDeadline} onChange={(e) => setSelectedDeadline(e.target.value)}>
+                        <select className="filter-select" aria-label="Deadline" value={selectedDeadline} onChange={(e) => setSelectedDeadline(e.target.value)}>
                             <option value="All Deadlines">All Deadlines</option>
                             <option value="Overdue">Overdue</option>
                             <option value="Today">Today</option>
@@ -125,7 +126,7 @@ function StudentDashboard() {
                 <div className="tasks-header">Tasks ({filteredTasks.length})</div>          
                 <div className="task-list">
                     {filteredTasks.length === 0 ? (
-                        <p style={{ color: '#6b7280' }}>Задач не найдено. Отличная работа!</p>
+                        <p style={{ color: '#6b7280' }}>{tasks.length === 0 ? 'No tasks yet.' : 'No tasks match these filters.'}</p>
                     ) : (
                         filteredTasks.map((task, index) => {
                             const isDone = (task.status || 'To Do') === 'Done';
@@ -134,9 +135,15 @@ function StudentDashboard() {
                             const dotColor = dotColors[index % dotColors.length];
                             return (
                                 <div key={task.id} className="task-card">                                 
-                                   <div className={`task-checkbox ${isDone ? 'checked' : ''}`} onClick={() => toggleTaskStatus(task)}>
+                                   <button
+                                        type="button"
+                                        className={`task-checkbox ${isDone ? 'checked' : ''}`}
+                                        aria-pressed={isDone}
+                                        aria-label={`Mark "${task.title}" as ${isDone ? 'not done' : 'done'}`}
+                                        onClick={() => toggleTaskStatus(task)}
+                                    >
                                         {isDone ? <CheckCircle2 size={24} color="#111827" /> : <Circle size={24} />}
-                                    </div>
+                                    </button>
                                     <div className="task-content">
                                         <h4 className={`task-title ${isDone ? 'completed' : ''}`}>{task.title}</h4>
                                         <p className="task-desc">{task.description}</p>
@@ -144,7 +151,7 @@ function StudentDashboard() {
                                         <div className="task-meta">
                                             <div className="meta-item">
                                                 <div className="dot" style={{ backgroundColor: dotColor }}></div>
-                                                <span>{task.subjects?.title || 'Без предмета'}</span>
+                                                <span>{task.subjects?.title || 'No subject'}</span>
                                             </div>
                                             
                                             <div className="meta-item">

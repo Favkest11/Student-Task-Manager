@@ -47,7 +47,7 @@ function TeacherDashboard() {
     }
 
     const handleDeleteSubject = async (id: string) => {
-        if (!window.confirm("Delete subject?")) return;
+        if (!window.confirm("Delete this subject and all its tasks?")) return;
         try {
             await api.subjects.remove(id);
             fetchSubjects();
@@ -100,8 +100,8 @@ function TeacherDashboard() {
                             <div className="card-top">
                                 <div className={`subject-icon ${iconClass}`}>📖</div>
                                 <div className="card-actions">
-                                    <button onClick={() => startEditing(subject)}>✏️</button>
-                                    <button onClick={() => handleDeleteSubject(subject.id)}>🗑️</button>
+                                    <button aria-label={`Edit ${subject.title}`} onClick={() => startEditing(subject)}>✏️</button>
+                                    <button aria-label={`Delete ${subject.title}`} onClick={() => handleDeleteSubject(subject.id)}>🗑️</button>
                                 </div>
                             </div>
                             

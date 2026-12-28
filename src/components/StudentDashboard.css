@@ -87,8 +87,12 @@
     transition: box-shadow 0.2s;
 }
 .task-card:hover { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-    .task-checkbox {
-    margin-top: 4px;
+.task-checkbox {
+    margin: -6px;
+    padding: 8px;
+    border: none;
+    background: none;
+    line-height: 0;
     cursor: pointer;
     color: #d1d5db;
     transition: color 0.2s;
@@ -124,3 +128,14 @@
 .status-todo { background-color: #f3f4f6; color: #374151; }
 .status-done { background-color: #dcfce3; color: #166534; }
 .text-overdue { color: #ef4444; font-weight: 500; }
+@media (max-width: 760px) {
+    .student-layout { padding: 0; }
+    .main-content { padding: 20px 16px; min-width: 0; }
+    .top-header { margin-bottom: 20px; }
+    .filter-section { padding: 16px; margin-bottom: 24px; }
+    .filter-controls { display: grid; gap: 10px; }
+    .filter-select { width: 100%; }
+    .search-box input, .filter-select { font-size: 16px; }
+    .task-card { padding: 16px; gap: 10px; }
+    .task-meta { flex-wrap: wrap; gap: 6px 16px; }
+}

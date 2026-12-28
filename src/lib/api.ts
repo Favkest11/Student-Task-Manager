@@ -2,8 +2,13 @@
 // In development Vite proxies /api to http://localhost:3001 (see vite.config.ts),
 // in production set VITE_API_URL to the address of the deployed server.
 
+import { demoRequest, getDemoUser, resetDemoData, setDemoRole } from './demo';
+
 const API_URL = ((import.meta.env.VITE_API_URL as string | undefined) ?? '').replace(/\/$/, '');
 const TOKEN_KEY = 'stm_token';
+
+/** False on a static deployment without a backend: only the demo is offered there. */
+export const hasBackend = import.meta.env.DEV || API_URL !== '';
 
 export type UserRole = 'student' | 'teacher';
 
@@ -66,6 +71,8 @@ function setUser(user: User | null) {
 // ---------- requests ----------
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+    if (getDemoUser()) return demoRequest(method, path, body) as T;
+
     let response: Response;
     try {
         response = await fetch(API_URL + path, {
@@ -115,6 +122,11 @@ export const auth = {
 
     /** Checks the saved token when the page loads. */
     async restore(): Promise<User | null> {
+        const demoUser = getDemoUser();
+        if (demoUser) {
+            setUser(demoUser);
+            return demoUser;
+        }
         if (!token) return null;
         try {
             const { user } = await request<{ user: User }>('GET', '/api/auth/me');
@@ -139,7 +151,22 @@ export const auth = {
         return data.user;
     },
 
+    /** Opens the demo, or switches its role. No account or server is needed. */
+    startDemo(role: UserRole) {
+        setDemoRole(role);
+        setUser(getDemoUser());
+    },
+
+    isDemo: () => getDemoUser() !== null,
+
+    resetDemo: resetDemoData,
+
     async logout() {
+        if (getDemoUser()) {
+            setDemoRole(null);
+            setUser(null);
+            return;
+        }
         try {
             await request<null>('POST', '/api/auth/logout');
         } catch {
